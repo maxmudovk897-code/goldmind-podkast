@@ -1,0 +1,65 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f5f5f4;
+  background: #09090b;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input { font: inherit; }
+button, a { cursor: pointer; }
+
+.app { min-height: 100vh; background: radial-gradient(circle at top, #18181b 0, #09090b 520px); }
+.header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgba(212,175,55,.3); background: rgba(9,9,11,.96); backdrop-filter: blur(10px); }
+.headerInner, .nav, .main { width: min(860px, calc(100% - 32px)); margin-inline: auto; }
+.headerInner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; }
+.header h1 { margin: 0; color: #d4af37; font-size: 18px; }
+.header h1 span { font-size: 14px; }
+.header p { margin: 4px 0 0; color: #a8a29e; font-size: 12px; }
+.header p strong { color: #d4af37; }
+.nav { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 12px; }
+.navButton { border: 1px solid #292524; border-radius: 8px; background: #141417; color: #d6d3d1; padding: 7px 12px; white-space: nowrap; }
+.navButton.active { border-color: #d4af37; background: #d4af37; color: #09090b; font-weight: 800; }
+.main { display: grid; gap: 20px; padding-block: 24px 48px; }
+.hero, .panel { border: 1px solid #292524; border-radius: 18px; background: rgba(18,18,21,.92); padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,.18); }
+.hero { border-color: rgba(212,175,55,.35); background: linear-gradient(135deg, #17171a, #0c0c0e); }
+.eyebrow { color: #d4af37 !important; text-transform: uppercase; letter-spacing: .16em; font-size: 11px !important; }
+.hero h2 { margin: 8px 0 6px; font-size: 24px; }
+.hero > p { max-width: 680px; color: #d6d3d1; line-height: 1.6; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.goldButton, .outlineButton { border-radius: 10px; border: 1px solid #d4af37; padding: 9px 14px; font-size: 12px; font-weight: 800; text-decoration: none; }
+.goldButton { background: #d4af37; color: #09090b; }
+.outlineButton { background: #18181b; color: #f3d27a; }
+.panel h3 { margin: 0 0 16px; color: #d4af37; }
+.commentForm, .adminForm { display: flex; gap: 8px; margin-bottom: 14px; }
+.commentForm input, .adminForm input, .adminUnlocked input { flex: 1; min-width: 0; border: 1px solid #44403c; border-radius: 10px; background: #09090b; color: white; padding: 10px 12px; outline: none; }
+.commentForm input:focus, .adminForm input:focus, .adminUnlocked input:focus { border-color: #d4af37; }
+.comments { display: grid; gap: 8px; }
+.comment { border: 1px solid #292524; border-radius: 12px; background: #0b0b0d; padding: 12px; }
+.comment div { display: flex; justify-content: space-between; font-size: 12px; color: #d4af37; }
+.comment time { color: #78716c; }
+.comment p { margin: 7px 0 0; color: #e7e5e4; font-size: 14px; }
+.sentence { border: 1px solid rgba(212,175,55,.3); border-radius: 12px; background: #09090b; padding: 16px; margin-bottom: 12px; }
+.sentence p { margin: 6px 0 0; color: #a8a29e; }
+.sentence .english { color: white; font-size: 17px; font-weight: 700; }
+.panelHeading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.panelHeading h3 { margin: 0; }
+.panelHeading span { border-radius: 8px; background: rgba(212,175,55,.12); color: #f3d27a; padding: 7px 10px; font-size: 12px; font-weight: 800; }
+.games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.game { display: flex; flex-direction: column; align-items: flex-start; border: 1px solid #292524; border-radius: 12px; background: #09090b; padding: 14px; }
+.game h4 { margin: 0; }
+.game p { flex: 1; color: #a8a29e; font-size: 13px; }
+.game button { border: 1px solid rgba(212,175,55,.5); border-radius: 8px; background: transparent; color: #d4af37; padding: 8px 10px; font-size: 12px; }
+.game button:hover { background: #d4af37; color: #09090b; }
+.adminUnlocked { display: grid; gap: 8px; border: 1px solid rgba(212,175,55,.3); border-radius: 12px; background: #09090b; padding: 14px; }
+.adminUnlocked p { color: #f3d27a; font-size: 12px; }
+.adminUnlocked label { color: #d6d3d1; font-size: 12px; }
+
+@media (max-width: 620px) {
+  .headerInner { align-items: flex-start; }
+  .header h1 span { display: block; }
+  .games { grid-template-columns: 1fr; }
+  .commentForm { flex-direction: column; }
+  .commentForm .goldButton { width: 100%; }
+}
